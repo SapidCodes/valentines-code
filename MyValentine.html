@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Will You Be My Valentine?</title>
+
+    <style>
+
+        body {
+
+            font-family: 'Arial', sans-serif;
+
+            background: linear-gradient(to bottom, #ff69b4, #ffb6c1);
+
+            color: white;
+
+            text-align: center;
+
+            margin: 0;
+
+            padding: 0;
+
+            overflow-x: hidden;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+        h1 {
+
+            font-size: 2.5em;
+
+            margin-bottom: 20px;
+
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+
+        }
+
+        p {
+
+            font-size: 1.2em;
+
+            margin-bottom: 30px;
+
+        }
+
+        button {
+
+            background-color: #ff1493;
+
+            color: white;
+
+            border: none;
+
+            padding: 15px 30px;
+
+            font-size: 1.2em;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+
+            margin: 10px;
+
+            transition: background-color 0.3s;
+
+            position: relative; /* For positioning the No button */
+
+        }
+
+        button:hover {
+
+            background-color: #c71585;
+
+        }
+
+        #response {
+
+            font-size: 1.5em;
+
+            margin-top: 20px;
+
+            display: none;
+
+        }
+
+        .heart {
+
+            position: absolute;
+
+            color: #ff69b4;
+
+            font-size: 2em;
+
+            animation: float 5s linear infinite;
+
+        }
+
+        @keyframes float {
+
+            0% { transform: translateY(100vh); opacity: 1; }
+
+            100% { transform: translateY(-100px); opacity: 0; }
+
+        }
+
+        /* iOS-specific tweaks for better mobile experience */
+
+        @media (max-width: 768px) {
+
+            h1 { font-size: 2em; }
+
+            p { font-size: 1em; }
+
+            button { padding: 12px 25px; font-size: 1em; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <p>Hey Dumpling!, you've stolen my heart. Will you be mine this Valentine's Day?</p>
+
+    <button onclick="sayYes()">Yes! 😍</button>
+
+    <button id="noButton">No (are you sure this is allowed?)😢</button>
+
+    <div id="response"></div>
+
+
+
+    <!-- Floating hearts animation -->
+
+    <script>
+
+        function createHeart() {
+
+            const heart = document.createElement('div');
+
+            heart.className = 'heart';
+
+            heart.innerHTML = '❤️';
+
+            heart.style.left = Math.random() * 100 + 'vw';
+
+            heart.style.animationDelay = Math.random() * 5 + 's';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+
+        }
+
+        setInterval(createHeart, 1000);
+
+
+
+        function sayYes() {
+
+            document.getElementById('response').innerHTML = "Yay! I love you cutie! 🎉";
+
+            document.getElementById('response').style.display = 'block';
+
+        }
+
+
+
+        // sayNo function removed since the button is no longer clickable
+
+
+
+        // Make the No button run away from the mouse (desktop only)
+
+        const noButton = document.getElementById('noButton');
+
+        document.addEventListener('mousemove', (e) => {
+
+            const rect = noButton.getBoundingClientRect();
+
+            const buttonCenterX = rect.left + rect.width / 2;
+
+            const buttonCenterY = rect.top + rect.height / 2;
+
+            const distance = Math.sqrt((e.clientX - buttonCenterX) ** 2 + (e.clientY - buttonCenterY) ** 2);
+
+            
+
+            if (distance < 50) { // If mouse is within 50px, move the button
+
+                const newX = Math.random() * (window.innerWidth - rect.width);
+
+                const newY = Math.random() * (window.innerHeight - rect.height);
+
+                noButton.style.position = 'absolute';
+
+                noButton.style.left = newX + 'px';
+
+                noButton.style.top = newY + 'px';
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
